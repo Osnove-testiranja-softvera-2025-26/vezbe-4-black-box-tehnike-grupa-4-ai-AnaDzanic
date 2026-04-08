@@ -1,0 +1,48 @@
+# Dokumentacija za laboratorijsku vježbu: Klase ekvivalencije
+
+## 1. Parametri zadatka (Korisnički unosi)
+Ovaj dokument je kreiran na osnovu specifičnih zahtjeva vježbe:
+- **Context:** Rad na klasama ekvivalencije.
+- **Objective:** Analiza kompanije za prodaju IT opreme koja naplaćuje poštarinu i pakovanje po modelu:
+    - 195 za sve porudžbine vrednosti do 1500.
+    - 295 za sve porudžbine vrednosti preko 1500 do 5000.
+    - Besplatno (0) za porudžbine vrednosti preko 5000.
+- **Style:** Standardna QA terminologija.
+- **Tone:** Precizan i jasan.
+- **Audience:** Laboratorijska vežba na fakultetu.
+- **Response:** Izlaz treba da bude tabela u kojoj ce biti validni i nevalidni primeri
+
+---
+
+## 2. Teorijska definicija particija
+U QA testiranju, koristimo sljedeće kategorije:
+
+* **Validne klase ekvivalencije:** Skupovi podataka koji predstavljaju ispravan unos prema poslovnoj logici.
+* **Nevalidne klase ekvivalencije:** Skupovi podataka koji su van dozvoljenog opsega ili pogrešnog tipa, a koje sistem mora prepoznati i odbiti.
+* **Predstavnik klase (Representative Value):** Specifična vrijednost uzeta iz sredine particije koja se koristi za kreiranje test slučaja.
+
+---
+
+## 3. Detaljna tabela sa validnim i nevalidnim primjerima
+
+| ID | Tip klase | Definicija opsega (Vrednost V) | Predstavnik (Input) | Očekivani ishod (Output) |
+| :--- | :--- | :--- | :--- | :--- |
+| **EC_01** | **Validna** | 0 < V <= 1500 | **750** | Poštarina: 195 |
+| **EC_02** | **Validna** | 1500 < V <= 5000 | **3250** | Poštarina: 295 |
+| **EC_03** | **Validna** | V > 5000 | **6000** | Poštarina: 0 (Besplatno) |
+| **EC_04** | **Nevalidna** | V <= 0 (Nula ili negativno) | **-100** | Error: Neispravan iznos |
+| **EC_05** | **Nevalidna** | Nenumerički unos (Text) | **"IT_Oprema"** | Error: Polje prihvata samo brojeve |
+| **EC_06** | **Nevalidna** | Specijalni karakteri | **@#!** | Error: Nevalidan format unosa |
+| **EC_07** | **Nevalidna** | Prazno polje (Null) | **(prazno)** | Error: Polje je obavezno |
+
+---
+
+## 4. Analiza graničnih vrednosti (BVA) - Dodatak preciznosti
+Za maksimalnu preciznost u laboratorijskoj vježbi, testiramo i same granice prelazaka:
+- **Granica 1500:** Testirati 1500 (ishod 195) i 1501 (ishod 295).
+- **Granica 5000:** Testirati 5000 (ishod 295) i 5001 (ishod 0).
+
+---
+
+## 5. Zaključak
+Izvršena je potpuna dekompozicija zahtjeva na klase ekvivalencije. Svaki reprezentativni primjer pokriva čitav jedan opseg, čime je postignuta visoka efikasnost testiranja uz minimalan broj test slučajeva, uzimajući u obzir i validne i nevalidne scenarije.
